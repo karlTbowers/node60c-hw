@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Node60 Compact case</title>
+<meta name="claude:search" content="3D mock-up of the Node60 Compact case with three battery-terminal options coming down through a flat lid. Switch options, lift the lid, cut the case open, and compare scaled cross-sections and heights. An enclosure fit study, like a CAD viewer page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10131c,#e8ebf5);--mut:light-dark(#535b6e,#a2abc2);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#c9d2ee,#2b3555);--co:light-dark(#1240e0,#7f9cff);--strip:#1240e0;--bad:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;margin:0;font-weight:600}
+h1{font-size:clamp(30px,4.2vw,44px)}h2{font-size:clamp(23px,2.6vw,30px)}h3{font-size:18px}
+p{margin:0;max-width:68ch}
+.band{padding:clamp(24px,3.4vw,48px) max(4vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--strip);color:#fff}header p{margin-top:10px;color:#dfe6ff}
+#view{position:relative;height:min(68vh,640px);min-height:420px;background:var(--zone)}
+#view canvas{display:block;width:100%;height:100%;touch-action:none}
+.bar{position:absolute;left:max(4vw,16px);right:max(4vw,16px);top:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}
+.bar>*{pointer-events:auto}
+button{font:500 14px Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;min-height:44px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--strip);border-color:var(--strip);color:#fff}
+button:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+#cap{position:absolute;left:max(4vw,16px);right:max(4vw,16px);bottom:12px;font-size:14px;color:var(--ink)}
+.secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;margin-top:22px}
+.secs svg{width:100%;height:auto;display:block;background:var(--zone)}
+.secs p{font-size:15px;margin-top:8px}.secs h3{margin-top:12px}
+svg text{font:500 5.4px Inter,system-ui,sans-serif;fill:var(--ink)}
+table{border-collapse:collapse;width:100%;margin-top:20px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}
+thead th{font-family:"Space Grotesk",system-ui;font-weight:600}tbody th{font-weight:500;color:var(--mut);width:17%}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:36px}
+ol,ul{margin:14px 0 0;padding-left:20px}li{margin:7px 0;max-width:64ch}
+.z{background:var(--zone)}.no{color:var(--bad);font-weight:600}.yes{color:var(--co);font-weight:600}
+small{font-size:14px;color:var(--mut)}
+@media(max-width:700px){table,tbody,tr,td,tbody th{display:block;width:auto}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--line)}td,tbody th{border:0;padding:3px 0}td::before{content:attr(data-l) ": ";font-weight:600}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Node60 Compact case</h1>
+<p>The Rebling Top Seal terminal (option A) fits a flat lid. The 12-pin connector puts the lid 36.5 mm above the board, and this terminal on a standard M8 board terminal comes out at that height with a 1 mm washer. The other two need an extra opening in the case.</p></div></header>
+<div id="view"><div class="bar" id="bar"></div><div id="cap" role="status">Loading the 3D model…</div></div>
+<section class="band"><div class="in"><h2>Cut through the battery terminal, to scale</h2>
+<p style="margin-top:10px">Each cut runs from the connector wall (left) to the back, through the 12-pin connector and the battery terminal. Heights are in millimetres from the top of the board to the inside of the lid.</p>
+<div class="secs" id="secs"></div></div></section>
+<section class="band z"><div class="in"><h2>How the three compare</h2>
+<table><thead><tr><th></th><th>A. Rebling Top Seal</th><th>B. Rebling LFT</th><th>C. Renhotec 200 A</th></tr></thead><tbody id="cmp"></tbody></table></div></section>
+<section class="band"><div class="in two"><div><h2>Putting option A together</h2><ol>
+<li>The Würth M8 terminals are pressed into the board with the other parts.</li>
+<li>An M8 stud and a thin washer go into each, and the Rebling terminal screws down onto it. Its base is a hexagon for a wrench.</li>
+<li>The board drops into the case 15.1 mm back from the connector wall, then slides forward so both connectors pass through it. Four screws hold it.</li>
+<li>The lid comes straight down over the terminals. Two countersunk screws per terminal pull it onto the terminal's gasket, and M4 screws close the rim.</li>
+<li>The customer bolts an M8 ring terminal on top.</li></ol></div>
+<div><h2>Still to prove or decide</h2><ul>
+<li><b>Angle.</b> The terminal must stop within 15° of square for its lid screws to line up. Washer thickness sets this: 0.1 mm turns it 29°. Try it on samples.</li>
+<li><b>Fit of the lid holes.</b> Rebling's 34.5 mm hole leaves about 0.15 mm all round. With two terminals fixed to one board, the holes probably need to be larger.</li>
+<li><b>Load on the board.</b> Cable pull and tightening reach the press-fit terminal if the lid screws give.</li>
+<li><b>Supply.</b> No Rebling price or stock has been found. Würth's data sheet asks for its agreement before use in vehicles.</li>
+<li><b>Board size.</b> 110 × 95 mm is a placeholder that fits the connectors and terminals. No parts have been placed on it.</li>
+<li><b>Plug through a thick wall.</b> The mating plugs were not checked against the 11 mm connector wall.</li></ul></div></div></section>
+<section class="band z"><div class="in"><h2>What was modelled</h2>
+<p style="margin-top:10px">Outside, the case is 133.7 × 133.0 × 52.7 mm for options A and C, and 54.9 mm tall for B. Node60's is 253.7 × 138.7 × 49.7 mm, so Compact covers about half the area. Parts are simple shapes built from the makers' drawings, not their CAD models. The case is a mock-up: wall, floor and lid thicknesses are assumptions taken from Node60, and the seal round the rim is only drawn as a groove.</p>
+<p style="margin-top:10px"><small>No two parts overlap in any option. In option A the board's path into the case and the lid's path down were also checked. Sources: Amphenol C-AT13-12PX-BMXX and C-ATM13-4P-BMXX rev. A2; Rebling Top250-P-x (2 Dec 2025), LFT-x-x (29 Jan 2026) and Terminal Selection Guide; Würth 7461099 and 7461106; Renhotec RHT-FM8M6-3547E-200A-C. Stock figures were read on 20 December 2026.</small></p></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const D=/*DATA*/null;
+const $=i=>document.getElementById(i),hex=c=>'#'+D.colors[c].toString(16).padStart(6,'0');
+const NAME={A:'A. Top Seal',B:'B. LFT',C:'C. Renhotec'};
+const CAP={A:'Option A: the terminals are fixed to the board, and the flat lid drops over them.',
+B:'Option B: the terminals are fixed to the lid, so each board bolt goes in from below, through a removable floor.',
+C:'Option C: the screw that joins terminal to board is sideways, so the back wall has to come off. The hoods stand 33 mm above the lid.'};
+/* comparison */
+const rows=[['Bolts straight onto a board terminal',['yes','Yes, onto a Würth 7461099 (M8, 13.5 mm tall)'],['no','No. 15.4 mm gap, needs a custom copper spacer'],['no','Only sideways, onto a Würth 7461106, after drilling out the tab’s M6 thread']],
+['Flat lid',['yes','Yes, flat inside and out'],['yes','Yes'],['no','No. Needs a 6 mm deep pocket round each terminal']],
+['Case pieces',['yes','2: case and lid'],['no','2, but split at the floor; bolts go in from below'],['no','3: case, lid and back panel']],
+['Height above the lid, without the cable',['','6.2 mm'],['','7.1 mm'],['','33 mm, with its hood']],
+['Customer’s connection',['','M8 bolt and ring terminal'],['','M8 bolt and ring terminal'],['','M8 bolt and ring terminal']],
+['Published rating',['','250 A, 30 °C rise at most, −40 to +125 °C, IP68 with its gasket'],['','250 A, 30 °C rise at most, −40 to +125 °C, IP68 with its O-ring'],['','200 A, −40 to +125 °C. No seal rating or temperature rise given']],
+['Size on the lid',['','Ø34 mm, with two screw heads beside it; 62.7 × 44.2 mm under the lid'],['','Ø34 mm'],['','35.5 mm square, hood 39.3 mm']],
+['Price and supply',['','Rebling by quote. Würth part $5.37, 4,616 at DigiKey'],['','Rebling by quote'],['','$7.90 at Metabee, shown in stock']]];
+$('cmp').innerHTML=rows.map(r=>`<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c,i)=>`<td class="${c[0]}" data-l="${'ABC'[i]}">${c[1]}</td>`).join('')}</tr>`).join('');
+/* sections */
+const pathOf=s=>s.map(w=>'M'+w.map(p=>p[0]+' '+(-p[1])).join('L')+'Z').join('');
+const dims={A:[[0,13.5,'13.5 board terminal'],[14.5,35.3,'20.8 terminal'],[35.3,40.5,'lid and gasket']],B:[[0,15.4,'15.4 spacer'],[15.4,40.5,'25.1 terminal']],C:[[0,12,'12 to the screw'],[12,34.5,'22.5 to the flange']]};
+const say={A:'The terminal stands on the board. The space between board and lid is used exactly, and the lid stays flat.',B:'The terminal hangs from the lid and stops 15.4 mm short. A long bolt comes up through the board and a copper spacer.',C:'The flat tab meets a right-angle board terminal only if the lid is sunk 6 mm. The screw runs left to right here, reached from the back.'};
+const shared=D.options.A.parts.filter(p=>/^(12|4-)/.test(p.name));
+$('secs').innerHTML=Object.entries(D.options).map(([k,o])=>{
+ const ps=[...o.parts,...(k==='A'?[]:shared)].filter(p=>p.group!=='cable'||/hood|lug|bolt/.test(p.name)),ty=k==='C'?100:78,tx=ty+24;
+ const xs=k==='C'?112:97;
+ const d=dims[k].map(([a,b,t])=>`<path d="M${xs} ${-a}h3M${xs} ${-b}h3M${xs+1.5} ${-a}V${-b}" stroke="var(--co)" stroke-width=".5" fill="none"/>`).join('');
+ const floor=o.zbot;
+ return `<figure style="margin:0"><svg viewBox="-32 -76 160 ${76-floor+18}" role="img" aria-label="Section of option ${k}">${ps.map(p=>`<path d="${pathOf(p.s)}" fill="${hex(p.color)}" fill-rule="evenodd" stroke="#0008" stroke-width=".18"/>`).join('')}
+ <path d="M-26 0H-13M-26 ${-D.lid_inside}H-13M-24 0V${-D.lid_inside}" stroke="var(--co)" stroke-width=".5" fill="none"/><text x="-24" y="${-D.lid_inside/2}" transform="rotate(-90 -24 ${-D.lid_inside/2})" text-anchor="middle" dy="-1">${D.lid_inside}</text>
+ <text x="-28" y="${-floor+9}">${dims[k].map(q=>q[2]).join('  ·  ')}</text></svg><h3>${NAME[k]}</h3><p>${say[k]}</p></figure>`}).join('');
+/* 3D */
+const un=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer)};
+const view=$('view'),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;view.prepend(R.domElement);
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,10,4000),O=new THREE.OrbitControls(C,R.domElement);O.enableDamping=true;O.enableZoom=matchMedia('(pointer:coarse)').matches||true;
+S.add(new THREE.HemisphereLight(0xffffff,0x5d6474,.8));const l1=new THREE.DirectionalLight(0xffffff,.75);l1.position.set(-250,480,380);S.add(l1);const l2=new THREE.DirectionalLight(0xffffff,.3);l2.position.set(400,120,-300);S.add(l2);
+const plane=new THREE.Plane(new THREE.Vector3(1,0,0),24),root=new THREE.Group();root.position.set(0,-14,50);S.add(root);
+const opts={},mats=[];
+const build=(p,g)=>{const G=new THREE.BufferGeometry(),q=un(p.p,Int16Array),f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=q[i]/100;
+ G.setAttribute('position',new THREE.BufferAttribute(f,3));G.setIndex(new THREE.BufferAttribute(un(p.i,Uint32Array),1));
+ const met=/alu|tin|brass|copper|steel/.test(p.color),m=new THREE.MeshStandardMaterial({color:D.colors[p.color],flatShading:true,side:THREE.DoubleSide,metalness:met?.35:.05,roughness:met?.5:.7});
+ const M=new THREE.Mesh(G,m),e=new THREE.LineSegments(new THREE.EdgesGeometry(G,28),new THREE.LineBasicMaterial({color:0x20242c,transparent:true,opacity:.35}));mats.push(m,e.material);g.add(M,e)};
+for(const[k,o]of Object.entries(D.options)){const gs={};opts[k]=new THREE.Group();for(const n of['board','tub','lid','floor','cable']){gs[n]=new THREE.Group();opts[k].add(gs[n])}
+ for(const p of o.parts)build(p,gs[p.group]);if(k!=='A')for(const p of shared)build(p,gs.board);opts[k].userData=gs;root.add(opts[k])}
+let cur='A',lift=0,goal=0,cut=false,lidOn=true;
+const btn=(t,f,on)=>{const b=document.createElement('button');b.textContent=t;if(on!==undefined)b.setAttribute('aria-pressed',on);b.onclick=()=>f(b);$('bar').append(b);return b};
+const tabs=Object.keys(opts).map(k=>[k,btn(NAME[k],()=>pick(k),false)]);
+const pick=k=>{cur=k;for(const[q,b]of tabs){b.setAttribute('aria-pressed',q===k);opts[q].visible=q===k}$('cap').textContent=CAP[k]};
+const tog=(t,f,on)=>btn(t,b=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v);f(v)},on);
+const bl=tog('Pull apart',v=>goal=v?1:0,false),bi=tog('Lid',v=>lidOn=v,true),bc=tog('Cut open',v=>{cut=v;mats.forEach(m=>m.clippingPlanes=v?[plane]:[])},false);
+const V={'Connector side':[-205,205,355],'Back':[230,210,-300],'Top':[0,470,.1]};const go=n=>{C.position.set(...V[n]);O.target.set(0,0,0)};for(const n in V)btn(n,()=>go(n));
+go('Connector side');pick('A');
+window.show=(k,o={})=>{pick(k);goal=lift=o.apart?1:0;lidOn=o.lid!==false;cut=!!o.cut;mats.forEach(m=>m.clippingPlanes=cut?[plane]:[]);if(o.cam){C.position.set(...o.cam);O.target.set(0,0,0)}};
+const size=()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.fov=w<620?44:30;C.updateProjectionMatrix()};const ro=new ResizeObserver(size);ro.observe(view);size();
+const bg=()=>R.setClearColor(new THREE.Color(getComputedStyle(view).backgroundColor));bg();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bg);const mo=new MutationObserver(bg);mo.observe(document.documentElement,{attributes:true});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function f(){lift+=(goal-lift)*(still?1:.12);const g=opts[cur].userData;
+ root.position.y=-14-22*lift;g.lid.position.y=42*lift;g.cable.position.y=64*lift;g.lid.visible=lidOn;g.cable.visible=lidOn||cur==='A';
+ if(cur==='B')g.floor.position.y=-45*lift;else g.floor.position.z=-70*lift;
+ if(cur==='B'&&!lidOn)g.cable.visible=false;
+ O.update();R.render(S,C);requestAnimationFrame(f)})();
+}
+</script></body></html>

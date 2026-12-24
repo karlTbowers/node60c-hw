@@ -18,6 +18,7 @@ export default defineConfig({
 			lastUpdated: true,
 			customCss: ['katex/dist/katex.min.css', './src/styles/custom.css'],
 			sidebar: [
+				{ label: 'Node60 Compact', slug: 'compact' },
 				{ label: 'Decision overview', link: '/' },
 				{ label: 'Purpose & design basis', slug: 'requirements' },
 				{ label: 'System architecture', slug: 'system' },

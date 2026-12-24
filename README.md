@@ -1,4 +1,14 @@
-# Node60 — Automotive 10BASE-T1S Power Distribution Node
+# Node60 Compact — Automotive 10BASE-T1S Power Distribution Node
+
+A smaller version of [Node60](https://github.com/karlTbowers/node60-hw) by DropOut: the same circuit, with one 12-pin connector for all six outputs, one 4-pin 10BASE-T1S connector, one pair of ring-terminal power connections, all on one side, on an 8-layer board.
+
+**Status:** just started (2026-12-19). The KiCad files, documentation and mechanical files in this repo are still Node60's. What changes and what is undecided: [`docs/src/content/docs/compact.md`](docs/src/content/docs/compact.md).
+
+---
+
+Everything below is Node60's README and has not been revised for Compact yet.
+
+# Node60
 
 Open-hardware six-output automotive power distribution node by DropOut. Each output is a protected smart high-side switch with current and voltage telemetry, reported over a multidrop 10BASE-T1S network.
 

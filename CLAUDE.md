@@ -1,4 +1,30 @@
-# Node60 — instructions for Claude
+# Node60 Compact (node60c) — instructions for Claude
+
+**This repo is Node60 Compact, a separate board derived from Node60.** It was created on 2026-12-19 from `karlTbowers/node60-hw` at `d8f96d9` (full history; GitHub cannot fork a repo into the same account, so it is not a GitHub fork). The `node60` git remote points at Node60 for fetching only.
+
+**This section wins over everything below it.** From "Node60 — inherited instructions" on, the file is Node60's `CLAUDE.md` as it stood that day. Its schematic, part, pin-plan and datasheet facts still hold. Its board outline, connectors, busbars, stackup, placement, routing, enclosure and Fusion facts describe Node60, not this board.
+
+## What changes from Node60 (user, 2026-12-19)
+
+- **Outputs:** one 12-pin connector for all six outputs, in place of J904 to J909.
+- **10BASE-T1S:** one 4-pin connector, in place of J903 and J912.
+- **Power entry:** one battery and one ground terminal that accept ring terminals, in place of the two pairs. Not RADLOK, not SurLok.
+- **The rest of the schematic stays exactly the same.**
+- **8 layers**, with a new stackup, to route the power shapes in a smaller outline.
+- **All connectors on the same side**, to simplify the enclosure and assembly. Clarified on 2026-12-20: the 12-pin and 4-pin connectors (accepted: AT13-12PA-BM04, ATM13-4P-BM04) share one wall and set the case's height; the two power terminals come down through the lid, which should stay roughly flat.
+
+Findings, proposals and what is still undecided: `docs/src/content/docs/compact.md`. Proposals there are not decisions until the user takes them.
+
+## Don't touch Node60 from here
+
+- **Don't run anything in `mechanical/` yet, except `mechanical/compact-mockup/`** (Compact's own case mock-up; it touches no Fusion design). The scripts still name Node60's Fusion designs (`node60-enclosure`, `node60-board`, `node60-two-piece-*`) in the user's hub, and `build.py` discards unsaved changes and writes to them. Rename the targets first.
+- `scripts/setup-workstation.sh` and `scripts/judge_batch.sh` still refer to `node60-hw`.
+- The KiCad project is still named `node60`; the handbook wants `node60c`. Not renamed yet (CI, the scripts and every symbol's instance path name it).
+- `docs/` still builds Node60's site with the base path `/node60-hw`. GitHub Actions is off in this repo until that is changed, and GitHub Pages is not enabled.
+
+---
+
+# Node60 — inherited instructions
 
 Node60 is DropOut's open-hardware automotive power distribution node: six protected high-side outputs (10 A target each) with current and voltage telemetry, controlled over multidrop 10BASE-T1S.
 
